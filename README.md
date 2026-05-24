@@ -37,33 +37,6 @@ agent framework, and it does not replace `agy`.
 Oh My Antigravity is published as `oh-my-agy` on npm. It installs the `omagy`
 CLI and the `omagy` Antigravity plugin.
 
-## Supported Antigravity Surfaces
-
-Omagy is primarily designed and tested for Antigravity CLI (`agy`).
-
-Stable target:
-
-```text
-~/.gemini/antigravity-cli/plugins/omagy/
-```
-
-This is the default `omagy setup` install path and the supported path for
-`/omagy:*` slash-command workflows.
-
-Experimental target:
-
-```text
-~/.gemini/config/plugins/omagy/
-```
-
-Antigravity 2.0 app/plugin surfaces may load the same plugin bundle from the
-global plugin directory, but Omagy's tested default workflow remains an `agy`
-CLI session. Treat 2.0 app usage as experimental until `omagy doctor` reports
-that target explicitly.
-
-Legacy Antigravity IDE 1.x (`~/.gemini/antigravity-ide`) is a migration source
-only. Omagy does not install into that legacy profile.
-
 ## Quick Start
 
 Recommended install:
@@ -204,6 +177,33 @@ Do not edit `.omagy/state/` directly during active runs. Use `omagy workflow`,
 
 The current docs are intentionally small. Add new pages only when a user needs
 a separate guide, not just because another command exists.
+
+## Supported Antigravity Surfaces
+
+Omagy is primarily designed and tested for Antigravity CLI (`agy`).
+
+Stable target:
+
+```text
+~/.gemini/antigravity-cli/plugins/omagy/
+```
+
+This is the default `omagy setup` install path and the supported path for
+`/omagy:*` slash-command workflows.
+
+Experimental target:
+
+```text
+~/.gemini/config/plugins/omagy/
+```
+
+Antigravity 2.0 app/plugin surfaces may load the same plugin bundle from the
+global plugin directory, but Omagy's tested default workflow remains an `agy`
+CLI session. Treat 2.0 app usage as experimental until `omagy doctor` reports
+that target explicitly.
+
+Legacy Antigravity IDE 1.x (`~/.gemini/antigravity-ide`) is a migration source
+only. Omagy does not install into that legacy profile.
 
 ## Development
 
