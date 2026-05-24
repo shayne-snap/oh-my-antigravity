@@ -26,17 +26,20 @@ agent framework, and it does not replace `agy`.
 
 ## Requirements
 
+- macOS or Linux. Windows users should use WSL2 for now; native Windows is not
+  a supported path yet.
 - Node.js 20+
 - Antigravity CLI available as `agy`
-- A shell that can run Node scripts
-- `tmux` if you want the recommended durable team runtime
+- A POSIX-like shell that can run Node scripts
+- `tmux` if you want the recommended durable team runtime, HUD tmux pane, or
+  Omagy-owned question renderer
 
 Oh My Antigravity is published as `oh-my-agy` on npm. It installs the `omagy`
 CLI and the `omagy` Antigravity plugin.
 
 ## Quick Start
 
-Recommended full install:
+Recommended install:
 
 ```bash
 npm install -g oh-my-agy
@@ -44,8 +47,11 @@ omagy setup
 omagy doctor
 ```
 
-Plugin-first install is also supported when you want Antigravity CLI to import
-the repository directly:
+Most users should use the recommended install above. It installs the `omagy`
+CLI and lets `omagy setup` install the Antigravity plugin.
+
+Use the GitHub plugin-source install only when you specifically want
+Antigravity CLI to import the plugin from this repository:
 
 ```bash
 npm install -g oh-my-agy
@@ -53,9 +59,10 @@ agy plugin install https://github.com/shayne-snap/oh-my-antigravity
 omagy doctor
 ```
 
-The GitHub install path makes this repository itself the plugin source. The
-global `omagy` CLI is still required because hooks, MCP servers, diagnostics,
-and state commands run through that command.
+The npm package is still required in the GitHub path because hooks, MCP
+servers, diagnostics, and state commands run through the global `omagy`
+command. You do not need to run both `omagy setup` and `agy plugin install` for
+the same install.
 
 After setup, verify the active shape:
 

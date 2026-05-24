@@ -784,6 +784,7 @@ function printChecks(checks: Check[], json = false): void {
 
 function doctor(args: string[]): void {
   const checks: Check[] = [
+    checkPlatformSupport(),
     checkAgyCli(),
     checkAgyPluginLifecycle(),
     checkAgyHome(),
@@ -829,6 +830,18 @@ function doctor(args: string[]): void {
   ];
   printChecks(checks, shouldJson(args));
   if (checks.some((check) => check.status === "fail")) process.exitCode = 1;
+}
+
+function checkPlatformSupport(): Check {
+  if (process.platform === "win32") {
+    return {
+      name: "Platform support",
+      status: "warn",
+      message: "native Windows is not supported yet; use WSL2 for Omagy",
+      details: { platform: process.platform, recommended: "WSL2" },
+    };
+  }
+  return { name: "Platform support", status: "pass", message: `${process.platform} supported`, details: { platform: process.platform } };
 }
 
 function checkAgyCli(): Check {

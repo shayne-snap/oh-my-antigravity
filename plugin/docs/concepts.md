@@ -31,9 +31,10 @@ is `omagy`.
 ## Omagy Plugin
 
 The repository root is a valid Antigravity plugin source. That supports direct
-GitHub URL installs:
+GitHub URL installs when the `omagy` CLI is already installed:
 
 ```bash
+npm install -g oh-my-agy
 agy plugin install https://github.com/shayne-snap/oh-my-antigravity
 ```
 

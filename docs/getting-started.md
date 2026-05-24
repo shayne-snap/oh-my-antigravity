@@ -7,10 +7,13 @@ Antigravity CLI session.
 
 You need:
 
+- macOS or Linux. Windows users should use WSL2 for now; native Windows is not
+  a supported path yet.
 - Node.js 20+
 - Antigravity CLI available as `agy`
-- A shell that can run Node scripts
-- `tmux` if you plan to use `omagy team`
+- A POSIX-like shell that can run Node scripts
+- `tmux` if you plan to use `omagy team`, `omagy hud --tmux`, or Omagy-owned
+  question panes
 
 Omagy is built around the Antigravity CLI plugin model. The CLI installs and
 verifies the plugin, while the day-to-day workflow happens inside Antigravity
@@ -18,7 +21,7 @@ through Omagy skills.
 
 ## Install Omagy
 
-Recommended full install:
+Recommended install:
 
 ```bash
 npm install -g oh-my-agy
@@ -31,7 +34,8 @@ omagy doctor
 
 ## Install From GitHub
 
-Antigravity CLI can also import the repository as a plugin source:
+Most users do not need this path. Use it when you specifically want
+Antigravity CLI to import the plugin from the GitHub repository:
 
 ```bash
 npm install -g oh-my-agy
@@ -39,10 +43,11 @@ agy plugin install https://github.com/shayne-snap/oh-my-antigravity
 omagy doctor
 ```
 
-Use this when you specifically want the plugin to come from the GitHub repo.
 The npm package is still required for the `omagy` command. Without it, the
 plugin can validate and install, but hooks, MCP servers, and workflow commands
-will not have their runtime CLI.
+will not have their runtime CLI. Do not run both `omagy setup` and
+`agy plugin install` for the same install unless you intentionally want to
+replace the plugin source.
 
 ## Build Locally
 
