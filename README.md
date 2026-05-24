@@ -37,6 +37,33 @@ agent framework, and it does not replace `agy`.
 Oh My Antigravity is published as `oh-my-agy` on npm. It installs the `omagy`
 CLI and the `omagy` Antigravity plugin.
 
+## Supported Antigravity Surfaces
+
+Omagy is primarily designed and tested for Antigravity CLI (`agy`).
+
+Stable target:
+
+```text
+~/.gemini/antigravity-cli/plugins/omagy/
+```
+
+This is the default `omagy setup` install path and the supported path for
+`/omagy:*` slash-command workflows.
+
+Experimental target:
+
+```text
+~/.gemini/config/plugins/omagy/
+```
+
+Antigravity 2.0 app/plugin surfaces may load the same plugin bundle from the
+global plugin directory, but Omagy's tested default workflow remains an `agy`
+CLI session. Treat 2.0 app usage as experimental until `omagy doctor` reports
+that target explicitly.
+
+Legacy Antigravity IDE 1.x (`~/.gemini/antigravity-ide`) is a migration source
+only. Omagy does not install into that legacy profile.
+
 ## Quick Start
 
 Recommended install:
@@ -204,3 +231,28 @@ npm run sync-plugin
 `npm run verify-plugin` are usually the right minimum checks. Run
 `npm run sync-plugin` explicitly when you need to inspect or commit the packaged
 plugin mirror before setup/prepack refreshes it.
+
+## Release
+
+Releases are tag driven. Normal pushes and pull requests run CI only; npm
+publishing happens only when a `vX.Y.Z` tag is pushed.
+
+Release checklist:
+
+```bash
+npm version patch --no-git-tag-version
+npm run build
+npm run verify-plugin
+npm test
+git commit -am "Release vX.Y.Z"
+git tag vX.Y.Z
+git push origin main --tags
+```
+
+The release workflow rejects tags that do not match `package.json` version.
+For example, package version `0.1.1` must be released with tag `v0.1.1`.
+
+The npm package is published with provenance through GitHub Actions trusted
+publishing. Configure the `oh-my-agy` package on npm to trust this repository's
+`Release` workflow before pushing the first release tag. Because `0.1.0` was
+published manually, the first automated release should use the next version.

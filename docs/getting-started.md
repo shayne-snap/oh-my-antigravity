@@ -19,6 +19,27 @@ Omagy is built around the Antigravity CLI plugin model. The CLI installs and
 verifies the plugin, while the day-to-day workflow happens inside Antigravity
 through Omagy skills.
 
+## Supported Antigravity Surfaces
+
+Omagy is CLI-first. The stable and tested target is Antigravity CLI (`agy`):
+
+```text
+~/.gemini/antigravity-cli/plugins/omagy/
+```
+
+Antigravity 2.0 app/plugin support is experimental. The 2.0 global plugin
+directory is:
+
+```text
+~/.gemini/config/plugins/omagy/
+```
+
+The same Omagy plugin bundle can live there, but the default verified workflow
+is still an `agy` CLI slash-command session.
+
+Legacy Antigravity IDE 1.x (`~/.gemini/antigravity-ide`) is treated as a
+migration source only. Do not install Omagy into that legacy profile.
+
 ## Install Omagy
 
 Recommended install:

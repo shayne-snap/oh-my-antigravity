@@ -9,6 +9,34 @@ tool use, and Antigravity plugin loading.
 
 Omagy does not replace `agy`. It adds workflows and state around it.
 
+Antigravity CLI is Omagy's primary supported surface. The stable install target
+is:
+
+```text
+~/.gemini/antigravity-cli/plugins/omagy/
+```
+
+## Antigravity App And IDE Profiles
+
+Antigravity 2.0 also has a global plugin directory:
+
+```text
+~/.gemini/config/plugins/omagy/
+```
+
+Omagy can publish the same plugin bundle to that shape, but this path is
+experimental until the Antigravity 2.0 app loading and `/omagy:*` workflow
+behavior are checked by `omagy doctor`.
+
+The older Antigravity IDE 1.x profile is different:
+
+```text
+~/.gemini/antigravity-ide/
+```
+
+Omagy treats that legacy profile as a migration source for old skills and MCP
+configuration. It is not an Omagy install target.
+
 ## Omagy CLI
 
 `omagy` is the shell command for setup and runtime support.
