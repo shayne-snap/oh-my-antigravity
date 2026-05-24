@@ -1,0 +1,63 @@
+{
+  "name": "oh-my-agy",
+  "version": "0.1.0",
+  "description": "Oh-my-style workflow layer for Antigravity CLI (agy)",
+  "type": "module",
+  "bin": {
+    "omagy": "dist/packages/cli/src/omagy.js"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && chmod +x dist/packages/cli/src/omagy.js",
+    "dev:omagy": "node packages/cli/src/omagy.ts",
+    "omagy": "node dist/packages/cli/src/omagy.js",
+    "doctor": "node dist/packages/cli/src/omagy.js doctor",
+    "verify-plugin": "node dist/packages/cli/src/omagy.js verify-plugin --no-agy",
+    "sync-plugin": "node dist/packages/cli/src/omagy.js sync-plugin",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/packages/cli/src/__tests__/*.test.js dist/packages/cli/src/state/__tests__/*.test.js dist/packages/cli/src/artifact/__tests__/*.test.js dist/packages/cli/src/memory/__tests__/*.test.js dist/packages/cli/src/note/__tests__/*.test.js dist/packages/cli/src/wiki/__tests__/*.test.js dist/packages/cli/src/trace/__tests__/*.test.js dist/packages/cli/src/skill/__tests__/*.test.js dist/packages/cli/src/analyze/__tests__/*.test.js dist/packages/cli/src/explore/__tests__/*.test.js dist/packages/cli/src/tool-search/__tests__/*.test.js dist/packages/cli/src/migrate/__tests__/*.test.js dist/packages/cli/src/plugin/__tests__/*.test.js dist/packages/cli/src/plan/__tests__/*.test.js dist/packages/cli/src/question/__tests__/*.test.js dist/packages/cli/src/team/__tests__/*.test.js dist/packages/cli/src/workflow/__tests__/*.test.js dist/packages/cli/src/ultragoal/__tests__/*.test.js dist/packages/cli/src/ultraqa/__tests__/*.test.js dist/packages/cli/src/performance-goal/__tests__/*.test.js dist/packages/cli/src/autoresearch-goal/__tests__/*.test.js dist/packages/cli/src/ralph/__tests__/*.test.js dist/packages/cli/src/autopilot/__tests__/*.test.js dist/packages/cli/src/pipeline/__tests__/*.test.js dist/packages/cli/src/autoresearch/__tests__/*.test.js dist/packages/cli/src/hook/__tests__/*.test.js dist/packages/cli/src/hud/__tests__/*.test.js dist/packages/cli/src/review/__tests__/*.test.js dist/packages/mcp-state/src/__tests__/*.test.js dist/packages/mcp-memory/src/__tests__/*.test.js dist/packages/mcp-wiki/src/__tests__/*.test.js dist/packages/mcp-trace/src/__tests__/*.test.js",
+    "prepack": "npm --silent run build && npm --silent run sync-plugin -- --quiet && npm --silent run verify-plugin -- --quiet"
+  },
+  "files": [
+    "dist/",
+    "!dist/**/__tests__/**",
+    "plugin.json",
+    "mcp_config.json",
+    "hooks/",
+    "agents/",
+    "rules/",
+    "plugin/",
+    "skills/",
+    "docs/",
+    "internal/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "antigravity",
+    "agy",
+    "cli",
+    "agents",
+    "workflow",
+    "multi-agent"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shayne-snap/oh-my-antigravity.git"
+  },
+  "homepage": "https://github.com/shayne-snap/oh-my-antigravity#readme",
+  "bugs": {
+    "url": "https://github.com/shayne-snap/oh-my-antigravity/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "typescript": "^6.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  }
+}

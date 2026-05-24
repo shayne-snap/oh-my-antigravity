@@ -1,0 +1,240 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import test from "node:test";
+
+const root = new URL("../../../../../..", import.meta.url).pathname;
+
+async function skill(name: string): Promise<string> {
+  return readFile(join(root, "skills", name, "SKILL.md"), "utf8");
+}
+
+async function agent(name: string): Promise<string> {
+  return readFile(join(root, "plugin", "agents", `${name}.md`), "utf8");
+}
+
+test("plan skill requires PRD/test-spec recording and forbids direct implementation", async () => {
+  const content = await skill("plan");
+  assert.match(content, /Do not implement directly/i);
+  assert.match(content, /autonomous end-to-end execution; use `\/omagy:autopilot`/);
+  assert.match(content, /Until then, finish planning and hand off the approved plan to `\/omagy:ralph` or `\/omagy:team`/);
+  assert.match(content, /omagy plan start/);
+  assert.match(content, /omagy plan draft/);
+  assert.match(content, /Plan follows the omx planning boundary/i);
+  assert.match(content, /pre-start fact gathering is allowed/i);
+  assert.match(content, /mode classification,\s+current plan\s+status,\s+memory\/artifact reads,\s+prompt-targeted artifact reads,\s+and bounded\s+read-only `omagy explore` lookups/i);
+  assert.match(content, /Use clear independent tool calls for startup status,\s+memory,\s+artifact,\s+and\s+explore reads/i);
+  assert.match(content, /Do not use long `&&`,\s+`;`,\s+or newline shell chains for planning\s+context gathering/i);
+  assert.match(content, /Do not ask user interview questions,\s+write\s+drafts,\s+record reviews,\s+write final PRD\/test-spec artifacts,\s+or call\s+`omagy plan complete` before the selected mode has been started/i);
+  assert.match(content, /Once the mode is selected,\s+`omagy plan start` is the lifecycle gate/i);
+  assert.match(content, /In interview mode,\s+start the plan state before the first\s+preference\/scope\/risk question/i);
+  assert.match(content, /In consensus mode,\s+start before planner draft\s+generation,\s+`omagy plan draft`,\s+Architect review,\s+Critic review,\s+or any\s+`record-review`/i);
+  assert.match(content, /\.omagy\/plans\/prd-<YYYYMMDDTHHMMSSZ>-<slug>\.md/);
+  assert.match(content, /\.omagy\/plans\/test-spec-<same-YYYYMMDDTHHMMSSZ>-<same-slug>\.md/);
+  assert.match(content, /following the same artifact-store model as omx `.omx\/plans\/`/);
+  assert.match(content, /Do not use `omagy plan record`/);
+  assert.match(content, /temporary payload files/);
+  assert.match(content, /omagy plan complete/);
+  assert.match(content, /Run `omagy plan complete --input '\{"prd_path":"<new-prd-path>"\}' --json` before/i);
+  assert.match(content, /Do not run handoff against an incomplete active plan/);
+  assert.match(content, /Use a real current UTC timestamp for final artifact filenames/i);
+  assert.match(content, /Do not rename plan artifacts to invented placeholder timestamps/i);
+  assert.match(content, /Plan artifacts are append-only during planning/i);
+  assert.match(content, /never\s+delete,\s+rename,\s+overwrite,\s+or\s+"clean up"\s+pre-existing `.omagy\/plans\/\*` files/i);
+  assert.match(content, /omagy plan complete --input '\{"prd_path":"\.omagy\/plans\/prd-<timestamp>-<slug>\.md"\}' --json/i);
+  assert.match(content, /omagy plan handoff --mode <team\|ralph> --input '\{"prd_path":"<new-prd-path>"\}' --json/i);
+  assert.match(content, /omagy plan handoff/);
+  assert.match(content, /omagy explore --prompt "<narrow lookup>" --json/);
+  assert.match(content, /omagy tool-search --input/);
+  assert.match(content, /Omagy adaptation of omx `ToolSearch\("mcp"\)`/);
+  assert.match(content, /do not pretend agy exposes a literal `ToolSearch` host API/);
+  assert.match(content, /unsupported_prompt/);
+  assert.match(content, /ask_codex\(agent_role=\.\.\.\)/);
+  assert.match(content, /invoke_subagent/);
+  assert.match(content, /80%\+.*file\/line evidence/i);
+  assert.match(content, /90%\+.*acceptance criteria are testable/i);
+  assert.match(content, /RALPLAN-DR/);
+});
+
+test("plan skill keeps direct mode concise but non-placeholder", async () => {
+  const content = await skill("plan");
+  assert.match(content, /For small direct plans/i);
+  assert.match(content, /select the exact implementation choice/i);
+  assert.match(content, /scope boundaries and non-goals/i);
+  assert.match(content, /Preserve explicit user scope and cardinality/i);
+  assert.match(content, /adding extra same-kind items as a scope decision/i);
+  assert.match(content, /Treat singular or generic README badge requests as minimal scope/i);
+  assert.match(content, /If the user\s+asks for "a README badge",\s+"README badge",\s+or otherwise does not explicitly\s+request multiple badges,\s+plan the smallest conventional single badge/i);
+  assert.match(content, /For npm packages,\s+prefer one npm\s+version badge/i);
+  assert.match(content, /Do not expand to license,\s+runtime,\s+build,\s+CI,\s+coverage,\s+or status badges/i);
+  assert.match(content, /Preserve explicit interaction scope/i);
+  assert.match(content, /Parenthetical examples in a question\s+option are not user confirmation for every example/i);
+  assert.match(content, /selecting that option confirms the broad category only/i);
+  assert.match(content, /if the task says "add one\s+README badge", plan one badge/i);
+  assert.match(content, /do not silently expand to license \+ runtime\s+\+ CI badges/i);
+  assert.match(content, /Verification Matrix/);
+  assert.match(content, /Risk \| Check \| Type \| Expected Result/);
+  assert.match(content, /Do not use a fixed Unit \/ Integration \/ Regression \/ Manual template for small direct plans/);
+  assert.match(content, /testable acceptance criteria and concrete verification steps/i);
+  assert.match(content, /Do not write bare `N\/A` test sections/);
+  assert.match(content, /omit it from the matrix and include the real check that covers the risk/i);
+  assert.match(content, /Small direct plans name the selected implementation choice, scope boundaries, and non-goals/);
+  assert.match(content, /Explicit user cardinality is preserved/);
+  assert.match(content, /Cardinality Decision/);
+  assert.match(content, /Test spec includes a Verification Matrix or equally concrete verification steps/);
+  assert.match(content, /No `omagy plan record`, temporary payload file, helper script, or ad hoc wrapper was used to record the plan/);
+  assert.match(content, /Interview-mode PRD\/test-spec artifacts were created only after at least one user answer,\s+explicit readiness,\s+or a sufficiently scoped original prompt/i);
+  assert.match(content, /Agent-suggested directions were confirmed by the user before becoming the selected implementation choice/i);
+  assert.match(content, /Secondary capabilities such as drag-and-drop,\s+permissions,\s+notifications,\s+real-time sync,\s+custom columns,\s+audit history,\s+or persistence were either confirmed by the user or kept as optional follow-ups/i);
+  assert.match(content, /Parenthetical examples inside question options were not promoted into required acceptance criteria without separate user confirmation/i);
+  assert.match(content, /Interview-mode final artifacts were created only after the user signaled readiness or the original prompt was already sufficiently scoped/i);
+  assert.match(content, /Skipped,\s+cancelled,\s+empty,\s+timed-out,\s+or non-confirming readiness prompts did not produce final artifacts,\s+`omagy plan complete`,\s+or handoff/i);
+  assert.match(content, /Final artifact filenames use the same real current UTC timestamp and were not renamed to invented placeholder timestamps/i);
+  assert.match(content, /Pre-existing `.omagy\/plans\/\*` files were not deleted,\s+renamed,\s+or overwritten during planning/i);
+  assert.match(content, /`omagy plan complete --input '\{"prd_path":"<new-prd-path>"\}' --json` ran before `omagy plan handoff --mode <team\|ralph> --input '\{"prd_path":"<new-prd-path>"\}' --json`/i);
+});
+
+test("plan skill aligns with omx modes and sequential consensus", async () => {
+  const content = await skill("plan");
+  assert.match(content, /Interview Mode/);
+  assert.match(content, /Direct Mode/);
+  assert.match(content, /Consensus Mode/);
+  assert.match(content, /Review Mode/);
+  assert.match(content, /Planner -> Architect -> Critic/);
+  assert.match(content, /strict and sequential/i);
+  assert.match(content, /Consensus must preserve the same explicit scope and cardinality constraints as\s+direct planning/i);
+  assert.match(content, /RALPLAN-DR may improve clarity,\s+alternatives,\s+risks,\s+and\s+verification,\s+but it must not broaden the requested product surface/i);
+  assert.match(content, /a singular or generic README badge plan stays one selected badge/i);
+  assert.match(content, /runtime\.scope_constraints/);
+  assert.match(content, /hard planning contract/i);
+  assert.match(content, /If the constraint says exactly one\s+README badge,\s+the draft,\s+final PRD,\s+and test spec must require exactly one\s+README badge/i);
+  assert.match(content, /Do not turn "make it concrete" feedback into npm downloads,\s+license,\s+Node\/runtime,\s+CI,\s+coverage,\s+build,\s+or status badges/i);
+  assert.match(content, /ADR/);
+  assert.match(content, /Available-Agent-Types Roster/);
+  assert.match(content, /Follow-up Staffing Guidance/);
+  assert.match(content, /Team Verification Path/);
+  assert.match(content, /deduplicate and categorize accepted suggestions/i);
+  assert.match(content, /max iterations.*residual-risk warning/i);
+  assert.match(content, /analyst/);
+  assert.match(content, /plan-architect/);
+  assert.match(content, /critic/);
+});
+
+test("plan skill carries omx advanced interview and question contracts", async () => {
+  const content = await skill("plan");
+  assert.match(content, /Scenario Examples/);
+  assert.match(content, /Design Option Presentation/);
+  assert.match(content, /Question Classification/);
+  assert.match(content, /Review Quality Criteria/);
+  assert.match(content, /answers\[\]/);
+  assert.match(content, /answers\[0\]\.answer/);
+  assert.match(content, /top-level `answer` only as a legacy fallback/);
+  assert.match(content, /Batch `questions\[\]` may be used for non-interview grouped preference or approval prompts/);
+  assert.match(content, /Preserve the user's language for interview questions,\s+approval prompts,\s+and\s+final planning summaries/i);
+  assert.match(content, /Technical identifiers,\s+command names,\s+file paths,\s+code symbols,\s+and quoted source text stay unchanged/i);
+  assert.match(content, /For every `omagy question`,\s+Antigravity native structured prompt,\s+or\s+plain-text fallback question,\s+match the user's language/i);
+  assert.match(content, /If the user prompt\s+is Chinese,\s+ask Chinese planning questions and summarize in Chinese/i);
+  assert.match(content, /ask at least one user preference,\s+scope,\s+or requirement question and receive a user answer before creating final PRD\/test-spec artifacts/i);
+  assert.match(content, /original prompt that already contains explicit feature direction,\s+scope boundaries,\s+and acceptance criteria sufficient for direct planning/i);
+  assert.match(content, /Do not treat an agent-suggested feature direction as user-selected/i);
+  assert.match(content, /present candidate directions as options in one focused question/i);
+  assert.match(content, /Treat optional interaction details,\s+secondary capabilities,\s+and product affordances as scope decisions/i);
+  assert.match(content, /drag-and-drop,\s+permissions,\s+notifications,\s+real-time sync,\s+custom workflow columns,\s+audit history,\s+and local persistence\/storage/i);
+  assert.match(content, /Ask the user before making them acceptance criteria;\s+otherwise put them under optional follow-ups/i);
+  assert.match(content, /Do not treat parenthetical examples in a structured option as confirmed requirements/i);
+  assert.match(content, /if the user selects "task assignment and kanban management \(for example assigning tasks,\s+dragging status\)" and later narrows to "basic fixed status columns"/i);
+  assert.match(content, /must not require drag-and-drop or persistence unless separately confirmed/i);
+  assert.match(content, /prefer explicit buttons,\s+menus,\s+or status selectors in the required plan/i);
+  assert.match(content, /Create final PRD\/test-spec artifacts only when the user signals readiness/i);
+  assert.match(content, /"create the plan",\s+"I'm ready",\s+"make it a work plan",\s+"可以生成计划",\s+or\s+"就按这个做"/i);
+  assert.match(content, /Treat skipped,\s+cancelled,\s+empty,\s+or non-confirming readiness prompts as no readiness/i);
+  assert.match(content, /Do not infer consent from `\(skipped\)`,\s+`Skip`,\s+`Esc`,\s+timeout,\s+silence/i);
+  assert.match(content, /never write final artifacts,\s+complete the plan,\s+or run handoff/i);
+  assert.match(content, /Do not stop solely because the agent invented a plausible direction/i);
+  assert.match(content, /A skipped\/cancelled\/empty readiness prompt is not readiness/i);
+  assert.match(content, /Self-selecting an interview direction/i);
+  assert.match(content, /Upgrading an unconfirmed secondary capability to a requirement/i);
+  assert.match(content, /Treating a parenthetical option example as confirmation/i);
+  assert.match(content, /Parenthetical\s+examples are not independent confirmation for drag-and-drop or persistence/i);
+  assert.match(content, /Writing final artifacts before readiness/i);
+  assert.match(content, /Long chained context gathering/i);
+  assert.match(content, /Treating skipped readiness as approval/i);
+  assert.match(content, /Inventing a fixed artifact timestamp/i);
+  assert.match(content, /Deleting older plan artifacts so the current plan becomes "latest"/i);
+  assert.match(content, /Always complete and hand off the exact\s+PRD written in this run by passing `prd_path`/i);
+  assert.match(content, /Handoff before completed state/i);
+  assert.match(content, /Codebase Fact/);
+  assert.match(content, /Explore first; do not ask the user/);
+  assert.match(content, /This may happen before `omagy plan start` only while classifying the request or preparing informed questions/i);
+  assert.match(content, /Start interview lifecycle with `omagy plan start --mode interview/);
+});
+
+test("plan skill keeps interactive execution handoff aligned with omx", async () => {
+  const content = await skill("plan");
+  assert.match(content, /Approve and execute through `\/omagy:ralph`/);
+  assert.match(content, /Approve and implement through `\/omagy:team`/);
+  assert.match(content, /preferred entrypoint for\s+hands-off `ralplan -> ralph -> code-review` delivery/i);
+  assert.match(content, /hand off to `\/omagy:ralph` by default/);
+  assert.match(content, /route to `\/omagy:autopilot` when available/);
+  assert.match(content, /Do not use Plan handoff to launch `\/omagy:ultrawork`/);
+  assert.equal(/Approve and hand off to `\/omagy:ultrawork`/.test(content), false);
+  assert.equal(/Launch via \/omagy:ultrawork/.test(content), false);
+});
+
+test("plan review mode includes omx cleanup and reviewer-only safeguards", async () => {
+  const content = await skill("plan");
+  assert.match(content, /reviewer-only/i);
+  assert.match(content, /authored the plan must not approve it/i);
+  assert.match(content, /cleanup\/refactor\/anti-slop/);
+  assert.match(content, /cleanup plan/);
+  assert.match(content, /regression tests or an explicit test gap/);
+  assert.match(content, /smell-by-smell passes/);
+  assert.match(content, /quality gates/);
+  assert.match(content, /\/omagy:code-review/);
+  assert.match(content, /quality-reviewer/);
+  assert.match(content, /security-reviewer/);
+  assert.match(content, /verifier/);
+  assert.match(content, /\.omagy\/drafts/);
+});
+
+test("ralplan skill remains an alias for consensus plan", async () => {
+  const content = await skill("ralplan");
+  assert.match(content, /\/omagy:plan --consensus/);
+  assert.match(content, /RALPLAN-DR/);
+  assert.match(content, /Do not implement directly/i);
+});
+
+test("plan agents define planner architect and critic responsibilities", async () => {
+  const analyst = await agent("analyst");
+  const planner = await agent("planner");
+  const architect = await agent("plan-architect");
+  const critic = await agent("critic");
+  const qualityReviewer = await agent("quality-reviewer");
+  const securityReviewer = await agent("security-reviewer");
+  const verifier = await agent("verifier");
+  assert.match(analyst, /Hidden requirements/);
+  assert.match(analyst, /Verdict: approve, iterate, or reject/);
+  assert.match(planner, /RALPLAN-DR/);
+  assert.match(planner, /Scope fidelity is mandatory/);
+  assert.match(planner, /For npm-package README badge requests,\s+prefer a single npm\s+version badge/i);
+  assert.match(planner, /Put license,\s+runtime,\s+CI,\s+coverage,\s+and status badges in Follow-ups/i);
+  assert.match(planner, /If the runtime context includes `scope_constraints`,\s+treat it as binding/i);
+  assert.match(planner, /Do\s+not satisfy Architect\/Critic feedback for more specificity by adding\s+forbidden\s+categories as required scope/i);
+  assert.match(architect, /Verdict: approve, iterate, or reject/);
+  assert.match(architect, /Scope fidelity: RALPLAN-DR can improve clarity,\s+alternatives,\s+risks,\s+and\s+verification,\s+but it must not broaden the requested product surface/i);
+  assert.match(architect, /"README badge" must not\s+be upgraded to license \+ runtime \+ CI badges/i);
+  assert.match(architect, /If runtime context includes `scope_constraints`,\s+enforce it literally/i);
+  assert.match(architect, /adds\s+`forbidden_required_expansions`\s+as requirements/i);
+  assert.match(critic, /Requirements clarity/);
+  assert.match(critic, /Scope fidelity and cardinality preservation/i);
+  assert.match(critic, /A valid critique may require one concrete markdown\s+snippet and exact URLs,\s+but not license,\s+runtime,\s+CI,\s+coverage,\s+or status badges/i);
+  assert.match(critic, /If runtime context includes `scope_constraints`,\s+enforce it as a hard approval\s+gate/i);
+  assert.match(critic, /Do not approve a\s+four-badge README plan when the runtime says exactly one\s+README badge/i);
+  assert.match(critic, /Handoff quality/);
+  assert.match(qualityReviewer, /quality gates/);
+  assert.match(qualityReviewer, /smell-by-smell passes/);
+  assert.match(securityReviewer, /Authentication, authorization/);
+  assert.match(securityReviewer, /Verdict: approve, iterate, or reject/);
+  assert.match(verifier, /Verdict: PASS or FAIL/);
+  assert.match(verifier, /Missing evidence/);
+});

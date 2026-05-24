@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "omagy_state": {
+      "command": "omagy",
+      "args": ["mcp-serve", "state"],
+      "enabled": true
+    },
+    "omagy_memory": {
+      "command": "omagy",
+      "args": ["mcp-serve", "memory"],
+      "enabled": true
+    },
+    "omagy_wiki": {
+      "command": "omagy",
+      "args": ["mcp-serve", "wiki"],
+      "enabled": true
+    },
+    "omagy_trace": {
+      "command": "omagy",
+      "args": ["mcp-serve", "trace"],
+      "enabled": true
+    }
+  }
+}

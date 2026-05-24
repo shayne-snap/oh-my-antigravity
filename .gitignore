@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.omagy/
+.omx/
+https:/
+*.log
